@@ -1,0 +1,15 @@
+{
+  "name": "2048-arena",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Redesigned 2048 with a global leaderboard and Ubuntu-ready deployment setup.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

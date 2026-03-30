@@ -1,0 +1,10 @@
+.sass-cache/
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+data/leaderboard.json

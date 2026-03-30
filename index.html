@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>2048 Arena</title>
+  <meta name="description" content="Play a redesigned 2048 and climb a global leaderboard.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="theme-color" content="#10203b">
+
+  <link href="style/main.css?v=2" rel="stylesheet" type="text/css">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="meta/apple-touch-icon.png">
+  <link rel="apple-touch-startup-image" href="meta/apple-touch-startup-image-640x1096.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="meta/apple-touch-startup-image-640x920.png" media="(device-width: 320px) and (device-height: 480px) and (-webkit-device-pixel-ratio: 2)">
+</head>
+<body>
+  <main class="container">
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Global Leaderboard Edition</p>
+        <h1 class="title">2048 Arena</h1>
+        <p class="hero-lead">
+          Merge tiles, survive the late game, and post your cleanest run to the shared scoreboard.
+          The classic rules stay intact, but the presentation is rebuilt for a hosted competitive site.
+        </p>
+        <div class="hero-actions">
+          <button class="restart-button control-button" type="button">Start New Run</button>
+          <button class="ghost-button" type="button" data-scroll-board>See Leaderboard</button>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="scores-container">
+          <div class="score-container">0</div>
+          <div class="best-container">0</div>
+        </div>
+
+        <div class="status-grid">
+          <article class="status-card">
+            <span class="status-label">Moves</span>
+            <strong class="status-value" data-session-moves>0</strong>
+          </article>
+          <article class="status-card">
+            <span class="status-label">Best Tile</span>
+            <strong class="status-value" data-session-tile>2</strong>
+          </article>
+          <article class="status-card">
+            <span class="status-label">Run Time</span>
+            <strong class="status-value" data-session-duration>0s</strong>
+          </article>
+          <article class="status-card">
+            <span class="status-label">Status</span>
+            <strong class="status-value status-text" data-session-status>Warm up</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="arena-layout">
+      <section class="game-panel">
+        <div class="above-game">
+          <p class="game-intro">
+            Join identical tiles and push toward the <strong>2048 tile</strong>. The run ends when no moves remain,
+            or when you decide to bank a winning board.
+          </p>
+        </div>
+
+        <div class="game-shell">
+          <div class="game-container">
+            <div class="game-message">
+              <p></p>
+              <div class="lower">
+                <button class="keep-playing-button control-button secondary-button" type="button">Keep Going</button>
+                <button class="retry-button control-button" type="button">Try Again</button>
+              </div>
+            </div>
+
+            <div class="grid-container">
+              <div class="grid-row">
+                <div class="grid-cell"></div>
+                <div class="grid-cell"></div>
+                <div class="grid-cell"></div>
+                <div class="grid-cell"></div>
+              </div>
+              <div class="grid-row">
+                <div class="grid-cell"></div>
+                <div class="grid-cell"></div>
+                <div class="grid-cell"></div>
+                <div class="grid-cell"></div>
+              </div>
+              <div class="grid-row">
+                <div class="grid-cell"></div>
+                <div class="grid-cell"></div>
+                <div class="grid-cell"></div>
+                <div class="grid-cell"></div>
+              </div>
+              <div class="grid-row">
+                <div class="grid-cell"></div>
+                <div class="grid-cell"></div>
+                <div class="grid-cell"></div>
+                <div class="grid-cell"></div>
+              </div>
+            </div>
+
+            <div class="tile-container"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <aside class="leaderboard-panel" id="leaderboard">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Online Competition</p>
+            <h2>Global Leaderboard</h2>
+          </div>
+          <button class="ghost-button compact-button" type="button" data-refresh-board>Refresh</button>
+        </div>
+
+        <form class="player-form" data-player-form>
+          <label class="field-label" for="player-name">Nickname</label>
+          <input
+            id="player-name"
+            class="player-name-input"
+            type="text"
+            maxlength="20"
+            autocomplete="nickname"
+            placeholder="Enter 2 to 20 characters"
+            data-player-name
+          >
+          <button class="submit-button" type="submit" data-submit-score disabled>Finish a run to submit</button>
+          <p class="submit-feedback" data-submit-feedback>Finish a run to publish a score.</p>
+        </form>
+
+        <ol class="leaderboard-list" data-leaderboard-list>
+          <li class="leaderboard-empty">Leaderboard is loading...</li>
+        </ol>
+
+        <div class="leaderboard-meta">
+          <span data-leaderboard-total>0 players tracked</span>
+          <span data-leaderboard-updated>Waiting for server</span>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <script src="js/bind_polyfill.js?v=2"></script>
+  <script src="js/classlist_polyfill.js?v=2"></script>
+  <script src="js/animframe_polyfill.js?v=2"></script>
+  <script src="js/keyboard_input_manager.js?v=2"></script>
+  <script src="js/html_actuator.js?v=2"></script>
+  <script src="js/grid.js?v=2"></script>
+  <script src="js/tile.js?v=2"></script>
+  <script src="js/local_storage_manager.js?v=2"></script>
+  <script src="js/game_manager.js?v=2"></script>
+  <script src="js/api_client.js?v=2"></script>
+  <script src="js/leaderboard.js?v=2"></script>
+  <script src="js/application.js?v=2"></script>
+</body>
+</html>

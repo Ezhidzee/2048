@@ -1,0 +1,18 @@
+[Unit]
+Description=2048 Arena web app
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/2048-arena
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=8080
+ExecStart=/usr/bin/node /opt/2048-arena/server.js
+Restart=always
+RestartSec=5
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target
